@@ -1,6 +1,6 @@
-// Build a small SYNTHETIC sample PDF (invented notes, no real family data) to
-// attach to the Church permissions request -- shows a reviewer exactly what
-// the tool produces: a verse, its highlight color, and a margin note.
+// Build a small SYNTHETIC sample PDF (invented notes, no real family data)
+// that shows exactly what the tool produces: a verse, its highlight color,
+// and a margin note.
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { ContentClient } from "../src/contentApi.ts";

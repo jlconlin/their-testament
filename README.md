@@ -74,12 +74,7 @@ Concept proven end to end; validated on the full ~19,900-annotation corpus
 and this landing site are built. The in-browser generator (upload → options →
 download, no server) is next.
 
-A formal permission request covering scripture and General Conference talk
-text was submitted to the Church's Intellectual Property Office on
-2026-09-04 (request #L26-64433); a response is expected within ~45 days.
-
-See [`docs/decisions.md`](docs/decisions.md) for the full milestone log
-(including that request's details, under "M7") and
+See [`docs/decisions.md`](docs/decisions.md) for the full milestone log and
 [`docs/m5-exporter.md`](docs/m5-exporter.md) for how the exporter works.
 
 ## License
