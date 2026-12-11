@@ -362,27 +362,11 @@ resulting PDF's embedded font subsets read `Fraunces-9ptBlack`,
 - Highlights on chapter headings / summaries / talk kickers (~62 annotations) —
   parse those elements as annotatable units.
 
-## M9 — Site analytics + protected contact form (planned, not started)
+## M9 — Site analytics + contact route (contact done 2026-12-11; analytics not started)
 
-Two additions to the live site, decided but deferred:
-
-- **Analytics**: Cloudflare Web Analytics (free, cookie-less, no consent
-  banner needed since it's already the site's host). Needs the site added
-  under Analytics & Logs → Web Analytics in the Cloudflare dashboard to get a
-  beacon token, then one script tag added to `web/index.html`.
-- **Contact form**: a form on the site, protected by Cloudflare Turnstile
-  (blocks bots without a user-facing CAPTCHA), backed by a small Worker
-  endpoint that emails submissions via Cloudflare Email Routing — no
-  third-party form service, no publicly exposed email address. Rejected
-  alternatives: a plain `mailto:` link (doesn't stop spam once the address is
-  guessable) and a third-party form service like Formspree (adds a dependency
-  on another company routing the messages).
-
-Needs before starting: Email Routing enabled on the domain with a verified
-destination address, and a Turnstile site/secret key pair from the dashboard
-(both dashboard steps only the account owner can do). Code-side, this also
-means adding a `main` Worker entry point alongside the existing
-`assets` binding in `wrangler.jsonc`, which is currently assets-only.
+- **Contact: a help address, not a form (2026-12-11).** `help@theirtestament.org` appears as the "What if I get stuck?" answer, a footer link, and a pointer from every generator error message. The address is not in the page source: the page builds the `mailto:` link from `data-user`/`data-domain` attributes when it loads, and without JavaScript the answer spells it out in words ("help at theirtestament dot org"). Cloudflare's own email obfuscation was tried first but does not rewrite this site's static assets, so it left the address readable. The answer asks people not to attach their annotations file, since it holds private notes and isn't needed to diagnose a failure.
+- **This supersedes the earlier plan** of a Turnstile-protected form backed by a Worker that emails submissions via Email Routing. That plan rejected a plain `mailto:` because the address is guessable once known; a script-assembled address keeps it away from scrapers but not from anyone who guesses `help@`. If spam becomes a problem, the form is still the fallback: it would need a Turnstile key pair, Email Routing to a verified destination, and a `main` Worker entry point alongside the `assets` binding in `wrangler.jsonc`.
+- **Analytics: not started.** Planned: Cloudflare Web Analytics (free, cookie-less, no consent banner, already the site's host). Needs the site added under Analytics & Logs → Web Analytics in the Cloudflare dashboard to get a beacon token, then one script tag in `web/index.html`. **The landing page currently says "No analytics, no cookies, no trackers."** Adding the beacon makes that sentence false, so it has to be rewritten in the same change (for example, to say there is anonymous, cookie-less page counting and nothing that reads your notes).
 
 ## M6 scaffolding started (2026-09-04)
 
@@ -783,10 +767,7 @@ when it is actually finished.
   options → generate → completeness report → download all work in-browser,
   and the generator now ships on the landing page.
 - **M7 — Public-release readiness: open.** The release gate was consciously overridden to put the generator live — see "The generator goes on the main page" below — so this milestone is *not* satisfied, only deliberately bypassed.
-- **M9 — Operating the live site: not started.** Analytics and a
-  spam-resistant contact route. Note the dependency: without any usage
-  measurement, M10 is guesswork — we would be redesigning onboarding on a
-  hunch about where people give up.
+- **M9 — Operating the live site: half done.** The contact route is live as of 2026-12-11 (a help address assembled in script; see the M9 section above). Analytics is not started. Note the dependency: without any usage measurement, M10 is guesswork — we would be redesigning onboarding on a hunch about where people give up.
 - **M10 — Onboarding: not started.** A ~40-second walkthrough video of the
   export step, browser-detected install instructions (⌘⇧B / Ctrl+Shift+B to
   reveal the bookmarks bar), and a printable one-page sheet, since much of the

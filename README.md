@@ -69,10 +69,7 @@ npm run build:bookmarklet
 
 ## Status
 
-Concept proven end to end; validated on the full ~19,900-annotation corpus
-(99% clean reconstruction). The bookmarklet exporter ([`web/e.js`](web/e.js))
-and this landing site are built. The in-browser generator (upload → options →
-download, no server) is next.
+Live at [theirtestament.org](https://theirtestament.org). The bookmarklet exporter ([`web/e.js`](web/e.js)) and the in-browser generator (upload → options → generate → completeness report → download, no server) are both built and on the landing page, and full-size real exports (~19,900 annotations, ~2,850 pages) have been run through them. Still open: public-release readiness (M7), usage analytics (M9), and onboarding for non-technical visitors (M10).
 
 See [`docs/decisions.md`](docs/decisions.md) for the full milestone log and
 [`docs/m5-exporter.md`](docs/m5-exporter.md) for how the exporter works.
