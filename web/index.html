@@ -629,13 +629,17 @@
         <summary>Is this an official Church product?</summary>
         <p>No. Their Testament is an independent project with no connection to The Church of Jesus Christ of Latter-day Saints or its Gospel Library app. It simply reads the annotations you've already made and typesets them.</p>
       </details>
+      <details id="stuck">
+        <summary>What if I get stuck?</summary>
+        <p>Write to <a href="mailto:help@theirtestament.org">help@theirtestament.org</a>. Say which step you were on and what you saw; if the page showed an error, copy its technical detail into the email. Please don't attach your annotations file — it holds your private notes, and it isn't needed to work out what went wrong.</p>
+      </details>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p><a href="#what">What it keeps</a> &nbsp;·&nbsp; <a href="preserve.html">Keeping them safe</a> &nbsp;·&nbsp; <a href="#how">How it works</a> &nbsp;·&nbsp; <a href="#privacy">Privacy</a> &nbsp;·&nbsp; <a href="https://github.com/jlconlin/their-testament" rel="noopener">Source code</a></p>
+    <p><a href="#what">What it keeps</a> &nbsp;·&nbsp; <a href="preserve.html">Keeping them safe</a> &nbsp;·&nbsp; <a href="#how">How it works</a> &nbsp;·&nbsp; <a href="#privacy">Privacy</a> &nbsp;·&nbsp; <a href="https://github.com/jlconlin/their-testament" rel="noopener">Source code</a> &nbsp;·&nbsp; <a href="mailto:help@theirtestament.org">Help</a></p>
     <p class="disclaim">Their Testament is an independent project. It is not affiliated with, endorsed by, or connected to The Church of Jesus Christ of Latter-day Saints. “Gospel Library” is a product of the Church. Scripture text shown above is from the King James Version and the Book of Mormon and is quoted for illustration.</p>
     <p class="disclaim">© <span id="yr">2026</span> Their Testament · theirtestament.org</p>
   </div>
@@ -822,12 +826,20 @@ function friendlyError(stage, e) {
   return { title: "Something went wrong", body: REASSURE };
 }
 
+// Open the "What if I get stuck?" answer when something links to it.
+function openStuck() {
+  if (location.hash === "#stuck") document.getElementById("stuck").open = true;
+}
+addEventListener("hashchange", openStuck);
+openStuck();
+
 function renderError(stage, e) {
   const { title, body } = friendlyError(stage, e);
   errorEl.hidden = false;
   errorEl.replaceChildren(
     el("h2", { textContent: title }),
     el("p", { textContent: body }),
+    el("p", {}, ["Still stuck? ", el("a", { href: "#stuck", onclick: () => { document.getElementById("stuck").open = true; }, textContent: "Here's how to get help." })]),
     el("details", {}, [
       el("summary", { textContent: "technical detail" }),
       el("pre", { textContent: String((e && e.stack) || e) }),
