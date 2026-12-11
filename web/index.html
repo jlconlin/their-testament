@@ -631,7 +631,7 @@
       </details>
       <details id="stuck">
         <summary>What if I get stuck?</summary>
-        <p>Write to <a href="mailto:help@theirtestament.org">help@theirtestament.org</a>. Say which step you were on and what you saw; if the page showed an error, copy its technical detail into the email. Please don't attach your annotations file — it holds your private notes, and it isn't needed to work out what went wrong.</p>
+        <p>Write to <a class="email" data-user="help" data-domain="theirtestament.org" href="#stuck">help at theirtestament dot org</a>. Say which step you were on and what you saw; if the page showed an error, copy its technical detail into the email. Please don't attach your annotations file — it holds your private notes, and it isn't needed to work out what went wrong.</p>
       </details>
     </div>
   </div>
@@ -639,7 +639,7 @@
 
 <footer>
   <div class="wrap">
-    <p><a href="#what">What it keeps</a> &nbsp;·&nbsp; <a href="preserve.html">Keeping them safe</a> &nbsp;·&nbsp; <a href="#how">How it works</a> &nbsp;·&nbsp; <a href="#privacy">Privacy</a> &nbsp;·&nbsp; <a href="https://github.com/jlconlin/their-testament" rel="noopener">Source code</a> &nbsp;·&nbsp; <a href="mailto:help@theirtestament.org">Help</a></p>
+    <p><a href="#what">What it keeps</a> &nbsp;·&nbsp; <a href="preserve.html">Keeping them safe</a> &nbsp;·&nbsp; <a href="#how">How it works</a> &nbsp;·&nbsp; <a href="#privacy">Privacy</a> &nbsp;·&nbsp; <a href="https://github.com/jlconlin/their-testament" rel="noopener">Source code</a> &nbsp;·&nbsp; <a class="email" data-user="help" data-domain="theirtestament.org" data-keep-text href="#stuck">Help</a></p>
     <p class="disclaim">Their Testament is an independent project. It is not affiliated with, endorsed by, or connected to The Church of Jesus Christ of Latter-day Saints. “Gospel Library” is a product of the Church. Scripture text shown above is from the King James Version and the Book of Mormon and is quoted for illustration.</p>
     <p class="disclaim">© <span id="yr">2026</span> Their Testament · theirtestament.org</p>
   </div>
@@ -824,6 +824,16 @@ function friendlyError(stage, e) {
     };
   }
   return { title: "Something went wrong", body: REASSURE };
+}
+
+// Email addresses are assembled here, not written whole in the HTML, so
+// scrapers reading the page source don't find them. Without JavaScript the
+// links fall back to the "What if I get stuck?" answer, which spells the
+// address out in words.
+for (const a of document.querySelectorAll("a.email")) {
+  const address = a.dataset.user + "@" + a.dataset.domain;
+  a.href = "mailto:" + address;
+  if (!("keepText" in a.dataset)) a.textContent = address;
 }
 
 // Open the "What if I get stuck?" answer when something links to it.
